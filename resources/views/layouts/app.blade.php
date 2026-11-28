@@ -30,7 +30,7 @@
         {{-- Sidebar Navigasi --}}
         <aside
             id="app-sidebar"
-            class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col bg-slate-900 text-slate-200 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0"
+            class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col bg-slate-900 text-slate-200 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 print:hidden"
         >
             {{-- Logo Aplikasi --}}
             <div class="flex h-16 shrink-0 items-center justify-between border-b border-slate-800 px-6">
@@ -129,18 +129,13 @@
                     <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Pelaporan</p>
                     <div class="mt-2 space-y-1">
                         <a
-                            href="#"
-                            onclick="return false;"
-                            title="Modul Laporan akan tersedia pada Fase 4"
-                            class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-200 transition"
+                            href="{{ route('laporan.index') }}"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('laporan.*') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}"
                         >
-                            <span class="flex items-center gap-3">
-                                <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-                                </svg>
-                                <span>Laporan Stok &amp; Transaksi</span>
-                            </span>
-                            <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">Fase 4</span>
+                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                            </svg>
+                            <span>Laporan Stok &amp; Transaksi</span>
                         </a>
                     </div>
                 </div>
@@ -182,7 +177,7 @@
         {{-- Area Konten Utama --}}
         <div class="flex min-w-0 flex-1 flex-col">
             {{-- Topbar / Header --}}
-            <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-2xs sm:px-6 lg:px-8">
+            <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-2xs sm:px-6 lg:px-8 print:hidden">
                 <div class="flex items-center gap-3">
                     <button
                         type="button"
@@ -252,7 +247,7 @@
                 @yield('content')
             </main>
 
-            <footer class="border-t border-slate-200 bg-white px-6 py-4 text-xs text-slate-500">
+            <footer class="border-t border-slate-200 bg-white px-6 py-4 text-xs text-slate-500 print:hidden">
                 &copy; {{ date('Y') }} Sistem Informasi Inventory Gudang. Seluruh hak cipta dilindungi.
             </footer>
         </div>

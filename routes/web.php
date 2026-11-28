@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\StokKeluarController;
 use App\Http\Controllers\StokMasukController;
@@ -33,6 +34,7 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
         Route::get('/stok-masuk', [StokMasukController::class, 'index'])->name('stok-masuk.index');
         Route::get('/stok-keluar', [StokKeluarController::class, 'index'])->name('stok-keluar.index');
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
     });
 
     // Akses kelola penuh (tambah, edit, hapus) khusus admin
