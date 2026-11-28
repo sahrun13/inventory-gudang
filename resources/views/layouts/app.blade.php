@@ -104,33 +104,23 @@
                     <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Transaksi Gudang</p>
                     <div class="mt-2 space-y-1">
                         <a
-                            href="#"
-                            onclick="return false;"
-                            title="Modul Stok Masuk akan tersedia pada Fase 3"
-                            class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-200 transition"
+                            href="{{ route('stok-masuk.index') }}"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('stok-masuk.*') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}"
                         >
-                            <span class="flex items-center gap-3">
-                                <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                                </svg>
-                                <span>Stok Masuk</span>
-                            </span>
-                            <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">Fase 3</span>
+                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                            </svg>
+                            <span>Stok Masuk</span>
                         </a>
 
                         <a
-                            href="#"
-                            onclick="return false;"
-                            title="Modul Stok Keluar akan tersedia pada Fase 3"
-                            class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-200 transition"
+                            href="{{ route('stok-keluar.index') }}"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('stok-keluar.*') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}"
                         >
-                            <span class="flex items-center gap-3">
-                                <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                                </svg>
-                                <span>Stok Keluar</span>
-                            </span>
-                            <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">Fase 3</span>
+                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                            </svg>
+                            <span>Stok Keluar</span>
                         </a>
                     </div>
                 </div>
