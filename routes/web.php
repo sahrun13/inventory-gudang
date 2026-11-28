@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\BarangController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PenggunaController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 
@@ -21,7 +24,27 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-    Route::get('/dashboard', DashboardController::class)
-        ->middleware('role:admin,pimpinan')
-        ->name('dashboard');
+    // Akses lihat/cari untuk admin & pimpinan
+    Route::middleware('role:admin,pimpinan')->group(function (): void {
+        Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
+        Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
+    });
+
+    // Akses kelola penuh (tambah, edit, hapus) khusus admin
+    Route::middleware('role:admin')->group(function (): void {
+        Route::get('/barang/create', [BarangController::class, 'create'])->name('barang.create');
+        Route::post('/barang', [BarangController::class, 'store'])->name('barang.store');
+        Route::get('/barang/{barang}/edit', [BarangController::class, 'edit'])->name('barang.edit');
+        Route::put('/barang/{barang}', [BarangController::class, 'update'])->name('barang.update');
+        Route::delete('/barang/{barang}', [BarangController::class, 'destroy'])->name('barang.destroy');
+
+        Route::get('/supplier/create', [SupplierController::class, 'create'])->name('supplier.create');
+        Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.store');
+        Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])->name('supplier.edit');
+        Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])->name('supplier.update');
+        Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->name('supplier.destroy');
+
+        Route::resource('pengguna', PenggunaController::class)->except(['show']);
+    });
 });

@@ -40,18 +40,21 @@
                 <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">
                     Daftar Modul Aplikasi
                 </h3>
-                <span class="text-xs text-slate-500">Fondasi Fase 1 aktif</span>
+                <span class="text-xs text-slate-500">Fase 1 &amp; 2 aktif</span>
             </div>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+                <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 shadow-2xs">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-semibold text-slate-900">Data Barang</span>
-                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">Fase 2</span>
+                        <span class="text-sm font-semibold text-emerald-900">Data Barang</span>
+                        <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">Aktif</span>
                     </div>
-                    <p class="mt-2 text-xs leading-relaxed text-slate-600">
+                    <p class="mt-2 text-xs leading-relaxed text-emerald-800">
                         {{ $pengguna->isAdmin() ? 'Lihat, tambah, ubah, dan hapus data master barang.' : 'Lihat dan cari daftar master barang serta stok terkini.' }}
                     </p>
+                    <a href="{{ route('barang.index') }}" class="mt-3 inline-flex items-center text-xs font-medium text-emerald-700 hover:text-emerald-900">
+                        Buka Data Barang →
+                    </a>
                 </div>
 
                 <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
